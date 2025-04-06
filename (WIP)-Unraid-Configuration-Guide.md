@@ -6,7 +6,7 @@ _Note:_ This guide covers Unraid because that's where I deploy Jellyhook, but th
 
 This project hosts its packages on GitHub, so you will need to ensure that your docker configuration on your Unraid server can find packages hosted with the [GitHub Container Registry](https://github.blog/news-insights/product-news/introducing-github-container-registry/).
 
-### 1a: Create a GitHub personal access token
+**1a: Create a GitHub personal access token**
 
 In GitHub, go to **Settings > Developer Settings > Personal access tokens > tokens (classic)** and create a new access token.
 
@@ -18,7 +18,7 @@ Save the token.
 
 Copy the token value somewhere safe.
 
-### 1b: Log into GitHub Container Registy
+**1b: Log into GitHub Container Registy**
 
 From a new shell on your Unraid server, log into into ghcr.io. using the token created in step 1a.
 
