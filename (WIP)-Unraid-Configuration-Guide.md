@@ -1,6 +1,6 @@
 # Getting Started on Unraid
 
-_Note:_ This guide covers Unraid because that's where I deploy Jellyhook, but the steps should be similar no matter what platform you choose to run on.
+_Note:_ This guide covers Unraid because that's where I deploy Jellyhook, but the steps should be similar no matter what platform you choose to run on. This guide covers getting webhooks set up to run for the `item_added` webhook.
 
 ## Step 1: Docker Login w/ GHCR
 
@@ -25,3 +25,31 @@ From a new shell on your Unraid server, log into into `ghcr.io` using the token 
 ```sh
 $ docker login ghcr.io -u <YOUR_GITHUB_USERNAME> -p <YOUR_GITHUB_TOKEN>
 ```
+
+## Step 2: Configure the Jellyfin Webhook
+
+This section assuemes you already have a Jellyfin server running and configured.
+
+### 2a. Install the plugin
+
+From your Jellyfin administration dashboard, go to **Catalog > Webhook > Install **.
+
+### 2b. Configure the Item Added Webhook
+
+Once installed, go to **My Plugins > Webhook > Add Generic Destination**.
+
+Set the "Server URL" to the host name of your Jellyfin server instance. Jellyhooks will use this value to make API calls. The default host name for the official Jellyfin container installed from Unraid is simply "jellyfin".
+
+Create a name for the webhook. Then fill in the webhook URL of the Jellyhook API container. By default, the API accepts traffic on port 8000, although if this port is occupied on your network, choose whatever free port you like and bind host traffic to this port when installing Jellyhook API in the next section. The destination path should be `http://{jellyhook-api-host}:{jellyhook-api-port}/hooks/item_added`.
+
+Make sure the webhook "Enable" box is checked.
+
+<img width="740" alt="image" src="https://github.com/user-attachments/assets/e967435e-e5cc-43ec-9e51-28920d91b0ac" />
+
+Scroll down and select "Movie" under "Item Type". Select "Send All Properties".
+
+Add a header of `Content-Type: application/json`.
+
+Save the webhook.
+
+<img width="740" alt="image" src="https://github.com/user-attachments/assets/ae1c7067-5f02-42d2-81b7-9ad37ee3a71a" />
