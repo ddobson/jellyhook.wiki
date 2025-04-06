@@ -57,8 +57,24 @@ Make sure the webhook "Enable" box is checked.
 
 ### 3a: Install RabbitMQ
 
-Go to the Apps section of Unraid and install RabbitMQ. During setup, if you chose a different name or port from the default, note these values as they will be needed later. Set the value of network to whatever network your Jellyfin server runs on. It is recomended to run docker services on their own docker network.
+Go to the Apps section of Unraid and install RabbitMQ. During setup, if you chose a different name or query port from the default, note these values as they will be needed later. Set the value of network to whatever network your Jellyfin server runs on. It is recomended to run docker services on their own docker network.
 
 Once installed, you can optionally choose to create a new user and password.
 
 ### 3b. Install the Jellyhook API
+
+From the Docker dashboard in Unraid, choose "Add Container." On the next page, configure the options for your deployment.
+
+The container name should be whatever you chose in step two when setting up your webhook url.
+
+The repository name should be `ghcr.io/ddobson/jellyhook-api:{tag_version}`.
+
+If you chose not to use port 8000 when configuring your webhook, add a Port mapping of your chosen port to port 8000.
+
+Ensure the required environment variables are set.
+
+* **FLASK_ENV**: Set to `production` (recommended)
+* **FLASK_APP**: Set to `api/main.py`
+* **SECRET_KEY**: This can be whatever you like
+
+<img width="1112" alt="image" src="https://github.com/user-attachments/assets/df609cd3-ab1f-4f09-9b34-cc43dd41b019" />
