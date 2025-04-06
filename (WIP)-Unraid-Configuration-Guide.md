@@ -77,4 +77,11 @@ Ensure the required environment variables are set.
 * **FLASK_APP**: Set to `api/main.py`
 * **SECRET_KEY**: This can be whatever you like
 
+Optionally set non-default RabbitMQ values if you made changes in step 3a.
+
+* **RABBITMQ_HOST**: defaults to `rabbitmq`
+* **RABBITMQ_USER**: defaults to `guest`
+* **RABBITMQ_PASS**: defaults to `guest`
+* **RABBITMQ_VHOST**: defaults to `/`
+
 <img width="1112" alt="image" src="https://github.com/user-attachments/assets/df609cd3-ab1f-4f09-9b34-cc43dd41b019" />
