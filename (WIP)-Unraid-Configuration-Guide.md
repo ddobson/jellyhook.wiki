@@ -42,14 +42,23 @@ Set the "Server URL" to the host name of your Jellyfin server instance. Jellyhoo
 
 Create a name for the webhook. Then fill in the webhook URL of the Jellyhook API container. By default, the API accepts traffic on port 8000, although if this port is occupied on your network, choose whatever free port you like and bind host traffic to this port when installing Jellyhook API in the next section. The destination path should be `http://{jellyhook-api-host}:{jellyhook-api-port}/hooks/item_added`.
 
+
+Scroll down and select "Movie" under "Item Type". Select "Send All Properties". Add a header of `Content-Type: application/json`.
+
+Save the webhook.
+
 Make sure the webhook "Enable" box is checked.
 
 <img width="740" alt="image" src="https://github.com/user-attachments/assets/e967435e-e5cc-43ec-9e51-28920d91b0ac" />
 
-Scroll down and select "Movie" under "Item Type". Select "Send All Properties".
-
-Add a header of `Content-Type: application/json`.
-
-Save the webhook.
-
 <img width="740" alt="image" src="https://github.com/user-attachments/assets/ae1c7067-5f02-42d2-81b7-9ad37ee3a71a" />
+
+## Step 3: Deploy Containers
+
+### 3a: Install RabbitMQ
+
+Go to the Apps section of Unraid and install RabbitMQ. During setup, if you chose a different name or port from the default, note these values as they will be needed later. Set the value of network to whatever network your Jellyfin server runs on. It is recomended to run docker services on their own docker network.
+
+Once installed, you can optionally choose to create a new user and password.
+
+### 3b. Install the Jellyhook API
