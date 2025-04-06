@@ -20,7 +20,7 @@ Copy the token value somewhere safe.
 
 ### 1b: Log into GitHub Container Registy
 
-From a new shell on your Unraid server, log into into ghcr.io. using the token created in step 1a.
+From a new shell on your Unraid server, log into into `ghcr.io`. using the token created in step 1a.
 
 ```sh
 $ docker login ghcr.io -u <YOUR_GITHUB_USERNAME> -p <YOUR_GITHUB_TOKEN>
